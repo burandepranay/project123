@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/project123:${BUILD_NUMBER}"
+        DOCKER_IMAGE = "pranayburande1/project123:${BUILD_NUMBER}"
     }
 
     stages {
