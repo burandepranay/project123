@@ -2,7 +2,7 @@ pipeline {
     agent {
         docker {
             image 'node:26-alpine'
-            args '-v /var/run/docker.sock:/var/run/docker.sock'
+            args '-u 0:0 -v /var/run/docker.sock:/var/run/docker.sock'
         }
     }
 
@@ -27,6 +27,12 @@ pipeline {
         stage('Build Docker image') {
             steps {
                 sh 'docker build -f dockerfile -t "$DOCKER_IMAGE" .'
+            }
+        }
+
+        post {
+            always {
+                sh 'chown -R 1000:1000 "$WORKSPACE"'
             }
         }
     }
