@@ -29,11 +29,11 @@ pipeline {
                 sh 'docker build -f dockerfile -t "$DOCKER_IMAGE" .'
             }
         }
+    }
 
-        post {
-            always {
-                sh 'chown -R 1000:1000 "$WORKSPACE"'
-            }
+    post {
+        always {
+            sh 'chown -R 1000:1000 "$WORKSPACE"'
         }
     }
 }
