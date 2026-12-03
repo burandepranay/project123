@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = "project123:${BUILD_NUMBER}"
+        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/project123:${BUILD_NUMBER}"
     }
 
     stages {
@@ -27,6 +27,23 @@ pipeline {
         stage('Build Docker image') {
             steps {
                 sh 'docker build -f dockerfile -t "$DOCKER_IMAGE" .'
+            }
+        }
+
+        stage('Push Docker image') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKERHUB_USERNAME',
+                    passwordVariable: 'DOCKERHUB_TOKEN'
+                )]) {
+                    sh '''
+                        set +x
+                        printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+                        docker push "$DOCKER_IMAGE"
+                        docker logout
+                    '''
+                }
             }
         }
     }
